@@ -1,7 +1,7 @@
 import { FaCirclePlus } from "react-icons/fa6";
 import { IoMdMenu } from "react-icons/io";
 
-export default function Header({ text: texts, handleAddTodos, handleTodos }) {
+export default function Header({ text, handleAddTodos, handleTodos }) {
   return (
     <header>
       <div className="flex justify-between  p-4">
@@ -15,7 +15,7 @@ export default function Header({ text: texts, handleAddTodos, handleTodos }) {
             type="text"
             placeholder="Add Item"
             className="w-full outline-none px-2"
-            value={texts}
+            value={text}
             onChange={handleAddTodos}
           />
           <button onClick={handleTodos}>

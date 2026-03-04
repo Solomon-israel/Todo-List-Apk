@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
-import Header from "../public/components/Header";
-import Main from "../public/components/Main";
+import Main from "./components/Main";
+import Header from "./components/Header";
 
 export default function App() {
-  const [texts, setText] = useState("");
+  const [text, setText] = useState("");
   const [todos, setTodos] = useState([]);
 
-  // running when page reloads
   useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("todos")) || [];
-    setTodos(saved);
+    const result = localStorage.getItem("todos");
+    const todos = JSON.parse(result) || [];
+
+    setTodos(todos);
   }, []);
 
   function handleAddTodos(e) {
@@ -17,20 +18,24 @@ export default function App() {
   }
 
   function handleTodos() {
-    setTodos((prev) => [...prev, texts]);
-    // save to localstorage
-    localStorage.setItem("todos", JSON.stringify([...todos, texts]));
+    const task = {
+      id: Date.now(),
+      text: text,
+      isCompleted: false,
+    };
+    setTodos((prev) => [...prev, task]);
+
+    localStorage.setItem("todos", JSON.stringify([...todos, task]));
   }
 
   return (
     <div>
       <Header
-        text={texts}
-        todos={todos}
+        text={text}
         handleAddTodos={handleAddTodos}
         handleTodos={handleTodos}
       />
-      <Main text={texts} todos={todos} />
+      <Main todos={todos} setTodos={setTodos} />
     </div>
   );
 }
